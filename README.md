@@ -37,9 +37,6 @@ ReadClosureImpl::readSlice
 
 核心结论：数据不是"一个通道一段连续字节"，而是**按帧组交织存储**；每个通道第 `i` 个值的文件地址
 `= indexTable[i/N] + 通道帧内偏移`。
-
-> 详细逆向记录见 [`逆向笔记_数据读取链.md`](逆向笔记_数据读取链.md)，移植计划见 [`移植计划_MIGRATION_PLAN.md`](移植计划_MIGRATION_PLAN.md)。
-
 ---
 
 ## 安装
@@ -196,12 +193,6 @@ dom = data.domains[0]; dom.sample_rate, dom.start_time, dom.number_of_rows
 .
 ├─ ldsf_api.py              # ★ 库式 API（ldsf_read_fun / read_ldsf，返回 dataclass 结构体）
 ├─ ldsf_read.py             # 读取引擎 LdsfReader + CLI(--list/--channel/--all/--csv/--npz)
-├─ verify_atfx.py           # 用同名 ATFX 逐组件逐值校验
-├─ ldsf_tlv.py              # [早期] 仅解析 Header TLV 元数据
-├─ verify_tlv.py            # [早期] 用 ATFX 校验 TLV 元数据
-├─ 逆向笔记_数据读取链.md      # 逆向记录（调用链/结构体/公式/剩余项）
-├─ 移植计划_MIGRATION_PLAN.md  # 移植路线与阶段验证
-├─ ghidra_projects/         # Ghidra 工程、符号表、反编译 C 伪码、p0 关键函数
 └─ datas/                   # 样本（示例数据，可能不在仓库中）
 ```
 
